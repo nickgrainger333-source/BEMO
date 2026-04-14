@@ -1,101 +1,127 @@
 "use client";
 
 import {
-  Zap,
   Target,
-  BarChart3,
+  TrendingUp,
+  FileBarChart,
   Users,
-  Shield,
-  Lightbulb,
+  Send,
+  ShieldCheck,
 } from "lucide-react";
 
-export function FeaturesSection() {
-  const features = [
-    {
-      icon: Target,
-      title: "Purpose Clarity",
-      description:
-        "Align every team member with your mission. Clear purpose drives execution.",
-      color: "from-primary",
-    },
-    {
-      icon: BarChart3,
-      title: "Connectedry",
-      description:
-        "Break down silos between funding, operations, and communications.",
-      color: "from-secondary",
-    },
-    {
-      icon: Lightbulb,
-      title: "Shared Intelligence",
-      description:
-        "One source of truth for all your nonprofit's critical information.",
-      color: "from-primary",
-    },
-    {
-      icon: Users,
-      title: "Team Synergy",
-      description:
-        "Foster collaboration between departments without lost context.",
-      color: "from-secondary",
-    },
-    {
-      icon: Zap,
-      title: "Momentum Builder",
-      description: "Track progress, celebrate wins, maintain forward motion.",
-      color: "from-primary",
-    },
-    {
-      icon: Shield,
-      title: "Enterprise Security",
-      description:
-        "Bank-level encryption and compliance for your sensitive data.",
-      color: "from-secondary",
-    },
-  ];
+const features = [
+  {
+    icon: Target,
+    title: "Mission Command",
+    description:
+      "Keep every program and team member anchored to your theory of change. Mission alignment that's visible, not just framed on a wall.",
+    accent: "#05347E",
+    accentLight: "#E9F0FA",
+    iconColor: "#fff",
+    tag: "Clarity",
+  },
+  {
+    icon: TrendingUp,
+    title: "Funding Intelligence",
+    description:
+      "Track grant cycles, donation trends, and budget health in real time. Never be caught off-guard by a deadline or a funding gap again.",
+    accent: "#FF8210",
+    accentLight: "#FFF3E6",
+    iconColor: "#fff",
+    tag: "Grants",
+  },
+  {
+    icon: FileBarChart,
+    title: "Impact Reporting",
+    description:
+      "Surface the data your funders care about automatically. Turn event notes and program data into polished reports — in hours, not weeks.",
+    accent: "#05347E",
+    accentLight: "#E9F0FA",
+    iconColor: "#fff",
+    tag: "Reports",
+  },
+  {
+    icon: Users,
+    title: "Team Coordination",
+    description:
+      "Assign ownership, resolve blockers, and run cross-team workstreams without a dozen follow-up emails. Everyone moves together.",
+    accent: "#4CBB17",
+    accentLight: "#EAF7E3",
+    iconColor: "#fff",
+    tag: "Teams",
+  },
+  {
+    icon: Send,
+    title: "Stakeholder Comms",
+    description:
+      "Coordinate donor newsletters, board updates, and community outreach from a single hub your whole team can trust and access.",
+    accent: "#21D7E8",
+    accentLight: "#E4FAFB",
+    iconColor: "#fff",
+    tag: "Outreach",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Secure by Design",
+    description:
+      "Role-based permissions, comprehensive audit trails, and SOC 2-aligned data handling. Security that earns your stakeholders' trust.",
+    accent: "#FF8210",
+    accentLight: "#FFF3E6",
+    iconColor: "#fff",
+    tag: "Security",
+  },
+];
 
+export function FeaturesSection() {
   return (
-    <section
-      id="features"
-      className="py-20 px-6 bg-gradient-to-b from-dark via-dark-secondary to-dark"
-    >
-      <div className="max-w-7xl mx-auto space-y-16">
+    <section id="features" className="py-20 px-6 section-tinted">
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center space-y-4">
-          <div className="inline-block glass-dark px-4 py-2 rounded-full text-sm font-medium">
-            <span className="text-primary">→</span> Why BeMo
-          </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold">
-            Everything You Need{" "}
-            <span className="gradient-text">to Thrive</span>
+        <div className="text-center mb-14 space-y-4">
+          <span className="eyebrow">Why BeMo</span>
+          <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-sapphire-900">
+            Everything you need{" "}
+            <span className="gradient-text">to thrive</span>
           </h2>
-          <p className="text-lg text-white/60 max-w-2xl mx-auto">
-            Six core capabilities designed specifically for nonprofit excellence
+          <p className="text-lg text-sapphire-600 max-w-xl mx-auto leading-relaxed">
+            Six core capabilities designed specifically for the way modern
+            nonprofits actually work.
           </p>
         </div>
 
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
+        {/* Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {features.map((f) => {
+            const Icon = f.icon;
             return (
               <div
-                key={index}
-                className="group glass-dark p-8 rounded-2xl hover:bg-white/15 transition-all duration-300 hover:border-white/30 hover:-translate-y-2 cursor-pointer"
+                key={f.title}
+                className="group card-hover p-7 cursor-default"
+                style={{ borderTop: `3px solid ${f.accent}` }}
               >
-                {/* Icon */}
-                <div
-                  className={`w-12 h-12 rounded-lg bg-gradient-to-br ${feature.color} to-transparent flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200`}
-                  role="img"
-                  aria-label={feature.title}
-                >
-                  <Icon size={24} />
+                {/* Top row */}
+                <div className="flex items-start justify-between mb-5">
+                  {/* Icon chip */}
+                  <div
+                    className="icon-chip"
+                    style={{ background: f.accent }}
+                  >
+                    <Icon size={20} color={f.iconColor} />
+                  </div>
+                  {/* Tag badge */}
+                  <span
+                    className="text-2xs font-bold tracking-widest uppercase"
+                    style={{ color: f.accent, opacity: 0.7 }}
+                  >
+                    {f.tag}
+                  </span>
                 </div>
 
-                {/* Content */}
-                <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-                <p className="text-white/70 group-hover:text-white/90 transition-colors">
-                  {feature.description}
+                <h3 className="text-lg font-bold text-sapphire-900 mb-2 tracking-tight">
+                  {f.title}
+                </h3>
+                <p className="text-sm text-sapphire-600 leading-relaxed">
+                  {f.description}
                 </p>
               </div>
             );
@@ -105,3 +131,4 @@ export function FeaturesSection() {
     </section>
   );
 }
+

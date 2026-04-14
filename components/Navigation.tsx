@@ -1,82 +1,99 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Menu, X, ArrowRight } from "lucide-react";
+import { BemoLogo } from "./BemoLogo";
+
+const navLinks = [
+  { label: "Features", href: "#features" },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "FAQs", href: "#faqs" },
+];
 
 export function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navLinks = [
-    { label: "Features", href: "#features" },
-    { label: "How It Works", href: "#how-it-works" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "FAQs", href: "#faqs" },
-  ];
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", handler, { passive: true });
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-200 ${
+        scrolled ? "glass-nav shadow-sm" : "bg-white/90 backdrop-blur-xl border-b border-sapphire-100/60"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-[68px]">
         {/* Logo */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-bold text-lg">
-            B
-          </div>
-          <span className="font-bold text-xl hidden sm:inline">BeMo</span>
-        </div>
+        <a href="/" aria-label="BeMo home" className="flex items-center">
+          <BemoLogo size="md" />
+        </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop nav */}
+        <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-sm font-medium hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded px-2 py-1"
+              className="px-4 py-2 text-sm font-medium text-sapphire-600 hover:text-primary hover:bg-sapphire-50 rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        {/* CTA & Mobile Toggle */}
-        <div className="flex items-center gap-4">
-          <button className="hidden sm:block px-6 py-2 min-h-11 bg-gradient-to-r from-primary to-secondary rounded-lg font-semibold text-sm hover:shadow-lg hover:shadow-primary/50 transition-all duration-200 transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            Join Beta
+        {/* CTA + mobile toggle */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#"
+            className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-sapphire-700 hover:text-primary transition-colors duration-150 px-2 py-1"
+          >
+            Sign in
+          </a>
+          <button className="btn-primary hidden sm:inline-flex">
+            Join the Beta
+            <ArrowRight size={15} />
           </button>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 hover:bg-white/10 rounded-lg transition-colors"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-sapphire-50 text-sapphire-700 transition-colors"
           >
-            {mobileOpen ? (
-              <X size={24} />
-            ) : (
-              <Menu size={24} />
-            )}
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/10 bg-dark-secondary/80 backdrop-blur-lg">
-          <div className="px-6 py-4 space-y-4">
+        <div className="md:hidden border-t border-sapphire-100 bg-white shadow-lg">
+          <div className="px-6 py-5 space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="block text-sm font-medium hover:text-primary transition-colors"
                 onClick={() => setMobileOpen(false)}
+                className="block px-3 py-2.5 text-sm font-medium text-sapphire-700 hover:text-primary hover:bg-sapphire-50 rounded-lg transition-colors"
               >
                 {link.label}
               </a>
             ))}
-            <button className="w-full px-6 py-2 bg-gradient-to-r from-primary to-secondary rounded-lg font-semibold text-sm">
-              Join Beta
-            </button>
+            <div className="pt-3 pb-1 flex flex-col gap-2">
+              <button className="btn-primary w-full justify-center">
+                Join the Beta <ArrowRight size={15} />
+              </button>
+              <button className="btn-secondary w-full justify-center">Sign in</button>
+            </div>
           </div>
         </div>
       )}
     </nav>
   );
 }
+

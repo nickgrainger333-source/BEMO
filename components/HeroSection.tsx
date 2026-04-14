@@ -1,81 +1,145 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { DashboardPreview } from "./DashboardPreview";
+
+const trustPoints = [
+  "No credit card required",
+  "Free forever plan",
+  "Setup in under 10 minutes",
+];
 
 export function HeroSection() {
-  const scrollToFeatures = () => {
-    document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section className="relative pt-32 pb-20 px-6 overflow-hidden">
-      {/* Gradient Background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-r from-primary to-transparent rounded-full blur-3xl opacity-20 animate-pulse" />
-        <div className="absolute top-1/2 right-0 w-96 h-96 bg-gradient-to-l from-secondary to-transparent rounded-full blur-3xl opacity-20 animate-pulse" />
+    <section className="relative pt-16 pb-16 lg:pt-24 lg:pb-24 overflow-hidden">
+      {/* Subtle background */}
+      <div className="absolute inset-0 -z-10 pointer-events-none">
+        <div
+          className="absolute top-0 left-0 w-full h-full"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 10% 0%, rgba(5,52,126,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 90% 10%, rgba(33,215,232,0.06) 0%, transparent 60%)",
+          }}
+        />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Main Content */}
-        <div className="space-y-8 text-center mb-16">
-          {/* Badge */}
-          <div className="inline-block">
-            <div className="glass-dark px-4 py-2 rounded-full text-sm font-medium">
-              <span className="text-primary">→</span> Now in Public Beta
-            </div>
-          </div>
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-10 xl:gap-16 items-center">
 
-          {/* Headline */}
-          <div className="space-y-4">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
-              Where{" "}
-              <span className="gradient-text-animated">
-                Missions Gain
+          {/* ── LEFT: Copy ─────────────────────── */}
+          <div className="space-y-7">
+            {/* Eyebrow */}
+            <div>
+              <span className="eyebrow">
+                <span
+                  style={{
+                    width: 7,
+                    height: 7,
+                    borderRadius: "50%",
+                    background: "#4CBB17",
+                    display: "inline-block",
+                    boxShadow: "0 0 0 2px rgba(76,187,23,0.25)",
+                  }}
+                />
+                Now in Public Beta
               </span>
+            </div>
+
+            {/* Headline */}
+            <h1 className="text-5xl sm:text-6xl lg:text-[58px] xl:text-[66px] font-black leading-[1.04] tracking-tight text-sapphire-900">
+              Where{" "}
+              <span className="gradient-text">Missions</span>
               <br />
-              <span className="gradient-text-animated">Momentum</span>
+              Gain{" "}
+              <span className="gradient-text">Momentum</span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
-              Connect your funding, communications, and execution in one shared
-              system. Built for nonprofit teams that want clarity, not chaos.
+            {/* Sub */}
+            <p className="text-lg text-sapphire-600 leading-relaxed max-w-[480px]">
+              Connect your grant tracking, team communications, and program
+              execution in one intelligent system — built so nonprofit teams
+              can move faster with more clarity.
             </p>
-          </div>
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-            <button className="px-8 py-4 min-h-12 bg-gradient-to-r from-primary to-secondary rounded-lg font-semibold text-lg hover:shadow-lg hover:shadow-primary/50 transition-all duration-200 transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white flex items-center justify-center gap-2">
-              Join the Free Beta
-              <ArrowRight size={20} />
-            </button>
-            <button
-              onClick={scrollToFeatures}
-              className="px-8 py-4 min-h-12 glass-dark rounded-lg font-semibold text-lg hover:bg-white/20 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary flex items-center justify-center gap-2"
-            >
-              Learn More
-              <ArrowRight size={20} />
-            </button>
-          </div>
-        </div>
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              <button className="btn-primary-lg">
+                Start Free Today
+                <ArrowRight size={18} />
+              </button>
+              <button
+                onClick={() =>
+                  document
+                    .getElementById("features")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+                className="btn-secondary-lg"
+              >
+                See How It Works
+              </button>
+            </div>
 
-        {/* Visual Element - Dashboard Preview */}
-        <div className="relative mt-20">
-          <div className="glass-dark p-1 rounded-2xl overflow-hidden">
-            <div className="bg-gradient-to-br from-dark-secondary via-dark-tertiary to-dark-secondary rounded-xl p-8 sm:p-12 min-h-96 flex flex-col justify-center items-center space-y-4 relative">
-              {/* Animated background elements */}
-              <div className="absolute top-10 left-10 w-20 h-20 border border-primary/20 rounded-full animate-float" />
-              <div className="absolute bottom-20 right-10 w-32 h-32 border border-secondary/10 rounded-lg animate-pulse" />
+            {/* Trust list */}
+            <ul className="flex flex-col sm:flex-row flex-wrap gap-x-5 gap-y-2 pt-1">
+              {trustPoints.map((pt) => (
+                <li
+                  key={pt}
+                  className="flex items-center gap-1.5 text-sm text-sapphire-600"
+                >
+                  <CheckCircle2 size={15} className="text-verdant-500 flex-shrink-0" />
+                  {pt}
+                </li>
+              ))}
+            </ul>
 
-              <p className="text-white/50 text-center max-w-md relative z-10">
-                ✨ Dashboard Preview - Coming Soon
-              </p>
-              <div className="text-4xl font-bold text-white/20 relative z-10">
-                Unified Platform
+            {/* Social proof avatars */}
+            <div className="flex items-center gap-3 pt-2">
+              <div className="flex -space-x-2">
+                {["SJ", "MC", "LM", "RO", "TK"].map((initials) => (
+                  <div
+                    key={initials}
+                    style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: "50%",
+                      border: "2px solid #fff",
+                      background: "linear-gradient(135deg, #05347E, #2B5FBF)",
+                      color: "#fff",
+                      fontSize: 10,
+                      fontWeight: 800,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      boxShadow: "0 1px 3px rgba(1,20,58,0.15)",
+                    }}
+                  >
+                    {initials}
+                  </div>
+                ))}
               </div>
+              <p className="text-sm text-sapphire-600">
+                <span className="font-bold text-sapphire-900">40+</span>{" "}
+                nonprofits already in the beta
+              </p>
             </div>
           </div>
+
+          {/* ── RIGHT: Dashboard preview ────────── */}
+          <div className="relative w-full">
+            {/* Ambient glow */}
+            <div
+              className="absolute -inset-4 -z-10 rounded-3xl"
+              style={{
+                background:
+                  "radial-gradient(ellipse at center, rgba(5,52,126,0.08) 0%, transparent 70%)",
+              }}
+            />
+            <DashboardPreview />
+          </div>
+
         </div>
       </div>
     </section>
   );
 }
+
