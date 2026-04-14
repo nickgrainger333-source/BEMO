@@ -15,8 +15,8 @@ const config: Config = {
         "dark-tertiary": "#252B35",
       },
       animation: {
-        "fade-in": "fadeIn 0.6s ease-in-out",
-        "slide-up": "slideUp 0.6s ease-out",
+        "fade-in": "fadeIn 0.3s ease-out",
+        "slide-up": "slideUp 0.3s ease-out",
         "float": "float 6s ease-in-out infinite",
         "glow": "glow 2s ease-in-out infinite",
         "gradient": "gradient 8s ease infinite",

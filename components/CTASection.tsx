@@ -23,11 +23,11 @@ export function CTASection() {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-          <button className="px-10 py-4 bg-gradient-to-r from-primary to-secondary rounded-lg font-semibold text-lg hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2">
+          <button className="px-10 py-4 min-h-12 bg-gradient-to-r from-primary to-secondary rounded-lg font-semibold text-lg hover:shadow-lg hover:shadow-primary/50 transition-all duration-200 transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white flex items-center justify-center gap-2">
             Join the Free Beta
             <ArrowRight size={20} />
           </button>
-          <button className="px-10 py-4 glass-dark rounded-lg font-semibold text-lg hover:bg-white/20 transition-all duration-300">
+          <button className="px-10 py-4 min-h-12 glass-dark rounded-lg font-semibold text-lg hover:bg-white/20 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             Schedule a Demo
           </button>
         </div>

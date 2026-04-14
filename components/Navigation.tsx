@@ -30,7 +30,7 @@ export function Navigation() {
             <a
               key={link.label}
               href={link.href}
-              className="text-sm font-medium hover:text-primary transition-colors"
+              className="text-sm font-medium hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded px-2 py-1"
             >
               {link.label}
             </a>
@@ -39,7 +39,7 @@ export function Navigation() {
 
         {/* CTA & Mobile Toggle */}
         <div className="flex items-center gap-4">
-          <button className="hidden sm:block px-6 py-2 bg-gradient-to-r from-primary to-secondary rounded-lg font-semibold text-sm hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:scale-105">
+          <button className="hidden sm:block px-6 py-2 min-h-11 bg-gradient-to-r from-primary to-secondary rounded-lg font-semibold text-sm hover:shadow-lg hover:shadow-primary/50 transition-all duration-200 transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             Join Beta
           </button>
 
